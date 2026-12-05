@@ -17,44 +17,66 @@ tags:
   - low-level-programming
 ---
 
-# My thoughts on programming where we are and what can be the future of programming
+# My thoughts on programming: where we are and what the future might look like
 
 ## History
 
-let's start from history how was programming back then,ofc I am not talking from my experience I am talking by taking reference from book [programming ground up](https://download-mirror.savannah.gnu.org/releases/pgubook/ProgrammingGroundUp-1-0-booksize.pdf) , computer only understand zeros and ones so it was quite a work considering today an era of programming by natural language. I have divided history of language in certain era described below.
+Let's start from history and look at how programming worked back then. I am not speaking from personal experience, of course. I am referencing the book [*Programming from the Ground Up*](https://download-mirror.savannah.gnu.org/releases/pgubook/ProgrammingGroundUp-1-0-booksize.pdf). Computers only understand zeros and ones, so programming was a lot of work compared to today's era of natural language.
+
+To see how far abstraction has come, let's trace one simple task across four eras: **adding two numbers (2 + 3)**.
 
 ### Era of Machine Code
 
-Early computers were programmed using raw binary instructions, directly controlling the hardware. Programs had to be written in sequences of 0s and 1s, which made it very error-prone and difficult.
+Early computers were programmed using raw binary instructions that controlled the hardware directly. Programs were sequences of 0s and 1s, which made them slow to write and very error-prone.
+
+```text
+10111000 00000010 00000000 00000000 00000000   ; load 2 into EAX
+00000101 00000011 00000000 00000000 00000000   ; add 3 to EAX
+```
+
 ![machinecode](/images/punchcard.jpg)
 
 ### Era of Assembly Language
 
-Assembly languages emerged as a symbolic representation of machine code, providing mnemonic codes for operations (e.g., `ADD`, `SUB`). It was more readable than binary but still closely mapped to machine instructions.
+Assembly language gave programmers symbolic names (mnemonics) for machine instructions, such as `MOV` and `ADD`. It was much easier to read than binary, while still mapping almost one-to-one to CPU instructions.
+
+```asm
+movl $2, %eax    # load 2 into register %eax
+addl $3, %eax    # add 3 to %eax
+```
+
 ![machinecode](/images/asmvsmachine.jpg)
 
-### Era of High level Language
+### Era of High-Level Languages
 
-High-level languages introduced much greater abstraction from hardware. They allowed developers to focus on solving problems without worrying about the intricacies of memory management and machine instructions.
+High-level languages hid the hardware details behind compilers and interpreters. Developers could focus on logic and problem-solving instead of tracking registers and memory addresses.
 
-### Era of coding assistant
+```c
+int sum = 2 + 3;
+```
 
-In this era that is present a lot of developer depends on llm like gpt,claude for assistance in programming. Programmer doesn't need to know anything about hardware only thing they need to know is what can be done by computers and basic knowledge of the language.
+### Era of Coding Assistants
 
-## My take
+Today, many developers rely on LLMs like GPT and Claude to write code. You describe the intent in plain English, and the assistant generates the implementation.
 
-It is mind blowing how much we have progressed as a human being , to continue this we need to think from first principle we can't take thing for granted , to create next greatest intelligent compiler we need to learn about the hardware which means first principle which includes all the transistors on and off ,gates, flip flops, register, memory cpu and how they combine to make a working computer and the same applies to any great invention that we are talking to make the next great thing we have to know the base to make greatest optimization and improve it.
+```text
+"Write a function that adds two integers and returns the result."
+```
 
-## Learning from the book i mentioned before
+## My Take: First Principles Still Matter
 
-From this book called programming from ground up I learnt about computer architecture and assembly in general .
-Most of the modern computer follows The Von Neumann architecture which divides the computer up into two main parts - the CPU (for Central ProcessingUnit) and the memory. And programming is about using this resources and providing instruction to computer what we want to do in very detailed manner. Computer does what it is told to do only. Learned about different types of register why are they important and how to program one,different data accessing methods
+It is mind-blowing how much we have progressed. Today, a programmer does not need to know anything about hardware to ship software. Still, if we want to build the next great compiler or optimize systems at scale, we cannot treat the computer as a black box. We have to think from first principles: transistors switching on and off, logic gates, flip-flops, registers, memory, and the CPU.
+
+Reading *Programming from the Ground Up* made this real for me. Most modern computers follow the Von Neumann architecture, which splits the machine into two main parts: the CPU (Central Processing Unit) and memory. The CPU only does exactly what it is told. Learning how registers work, how data is fetched from memory, and how a simple function call pushes arguments onto the stack (`%esp` and `%ebp`) changed how I see high-level code. Every abstraction we use today still compiles down to those basic steps.
+
 ![machinecode](/images/thevonneuman.png)
 
-## What i think future looks like
+## What I Think the Future Looks Like
 
-I am really excited about future we are going to. A lot of people are working hard enough to make future better and easier. A lot of things are changing in programming and writing in general people are taking assist from AI assistance a lot. While Current research is more focused on generating high-level code, I sometime think what if the compiler or interpreter be so intelligent that it directly translates natural language to machine code.
+People are relying more on AI to write code and prose alike. Right now, most AI coding tools generate high-level languages like Python, Go, or TypeScript. I sometimes wonder: what if a compiler became smart enough to translate natural language directly into machine code?
+
+That jump would be huge, though it comes with a hard problem. Machine code must be completely deterministic, while natural language is full of ambiguity. Without a readable high-level language in between, how do you verify or debug what the CPU is actually going to run? Solving that trust and verification gap is where the real challenge lies.
 
 ## Conclusion
 
-My conclusion is that developer want to have good experience programming or designing something . This development shows that programmer want to bring programming much closer to the general language(english). Programmer tendsto have a good assistant that can be a good compiler or llm helping or making the task easier and efficient.
+The whole history of programming moves in one direction: bringing instructions closer to how humans think and speak. Whether through better compilers or smarter AI assistants, the goal stays the same: less friction, more clarity, and better tools, backed by a solid grasp of how the machine works underneath.

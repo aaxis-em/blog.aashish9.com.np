@@ -191,15 +191,15 @@ int main() {
 **Output (inconsistent):**
 
 ```
-100
-100
-99  ← Race condition!
-100
+5000
+5000
+4997  ← Race condition!
+5000
 ```
 
 ### Solution 1: Mutex (Mutual Exclusion)
 
-A **mutex** (also called a binary semaphore) ensures only one thread accesses critical sections at a time:
+A **mutex** (mutual exclusion lock; unlike a binary semaphore, it has thread ownership so only the locking thread unlocks it) ensures only one thread accesses critical sections at a time:
 
 ```cpp
 #include <iostream>
@@ -320,7 +320,7 @@ int main() {
 }
 ```
 
-**Note:** Mutexes are necessary when data types are larger than the CPU's word size, as atomic operations can't be implemented for them.
+**Note:** When data types are larger than what the CPU supports with hardware atomic instructions, `std::atomic<T>` may fall back to internal locking (i.e., `is_lock_free()` is `false`), so using a mutex explicitly is often clearer and more appropriate.
 
 ---
 
@@ -386,7 +386,7 @@ int main() {
     // Reporter thread - waits for work to complete
     std::thread reporter([&] {
         std::unique_lock<std::mutex> lock(gLock);
-        if (!notify) {
+        while (!notify) { // Loop guards against spurious wakeups
             gCV.wait(lock); // Sleep until notified
         }
         std::cout << "Reported, result is: " << result << "\n";

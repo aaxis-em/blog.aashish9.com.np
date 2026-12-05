@@ -24,22 +24,22 @@ tags:
 
 A black hole is an astronomical body so compact that its gravity prevents anything, including light, from escaping.
 
-A Schwarzschild black hole is a theoretical black hole that is spherically symmetric, non-rotating, and uncharged, described by the Schwarzschild solution to Einstein’s field equations.And this is what we are trying to make atleast trying :/.
+A Schwarzschild black hole is a theoretical black hole that is spherically symmetric, non-rotating, and uncharged, described by the Schwarzschild solution to Einstein’s field equations. This is what we are trying to make, or at least trying :/.
 
 ## Motivation
 
 There’s a part of me that wants to be a physicist. I romanticize astronomy: stars, planets, comets, black holes.
 The universe is far stranger and more beautiful.
 
-Six months ago I ran into General Relativity, and it finally gave structure to ideas that used to feel abstract. Time dilation, length contraction suddenly they weren’t quirks, but consequences. Time wasn’t special or separate; it was just another dimension, fused with space into spacetime.
+Six months ago I ran into General Relativity, and it finally gave structure to ideas that used to feel abstract. Time dilation and length contraction suddenly stopped feeling like quirks and became consequences. Time wasn’t special or separate; it was just another dimension, fused with space into spacetime.
 
-This raytracer won’t fully follow General Relativity we’re taking shortcuts to keep it manageable as a mini project. The focus is on creating something that looks right, rather than simulating every detail of curved spacetime. It’s computer graphics first, physics second.
+This raytracer won’t fully follow General Relativity; we’re taking shortcuts to keep it manageable as a mini project. The focus is on creating something that looks right, rather than simulating every detail of curved spacetime. It’s computer graphics first, physics second.
 
 ## Methodology
 
 ![flowchart](/images/GravitationalLensing.png)
 
-This is general Mecahnism of how it works.
+This is the general mechanism of how it works.
 
 For a Newtonian particle of mass m in a central potential F(r), the motion in its orbital plane satisfies
 {{< katex >}}
@@ -69,7 +69,7 @@ The renderer operates on a per-pixel basis. For each pixel:
 
 ### Code Snippets
 
-Acceleartion or F/m we consisder mass 1 for light rays
+Acceleration (or $F/m$, where we consider mass $1$ for light rays):
 
 ```cpp
 #ifndef SCHWARZSCHILD_H
@@ -88,7 +88,7 @@ inline vec3 schwarzschild_acceleration(const ray &r) {
 #endif
 ```
 
-RK4 ODE code specifically for the above mentioned equaiton
+RK4 ODE code specifically for the above-mentioned equation:
 
 ```cpp
 #ifndef RK4_H
@@ -99,35 +99,35 @@ RK4 ODE code specifically for the above mentioned equaiton
 
 inline void rk4_step(ray &r, double dt) {
 
-vec3 k1x = r.v;
-vec3 k1v = schwarzschild_acceleration(r);
+  vec3 k1x = r.v;
+  vec3 k1v = schwarzschild_acceleration(r);
 
-ray r2 = r;
-r2.x += k1x _ (dt _ 0.5);
-r2.v += k1v _ (dt _ 0.5);
-vec3 k2x = r2.v;
-vec3 k2v = schwarzschild_acceleration(r2);
+  ray r2 = r;
+  r2.x += k1x * (dt * 0.5);
+  r2.v += k1v * (dt * 0.5);
+  vec3 k2x = r2.v;
+  vec3 k2v = schwarzschild_acceleration(r2);
 
-ray r3 = r;
-r3.x += k2x _ (dt _ 0.5);
-r3.v += k2v _ (dt _ 0.5);
-vec3 k3x = r3.v;
-vec3 k3v = schwarzschild_acceleration(r3);
+  ray r3 = r;
+  r3.x += k2x * (dt * 0.5);
+  r3.v += k2v * (dt * 0.5);
+  vec3 k3x = r3.v;
+  vec3 k3v = schwarzschild_acceleration(r3);
 
-ray r4 = r;
-r4.x += k3x _ dt;
-r4.v += k3v _ dt;
-vec3 k4x = r4.v;
-vec3 k4v = schwarzschild_acceleration(r4);
+  ray r4 = r;
+  r4.x += k3x * dt;
+  r4.v += k3v * dt;
+  vec3 k4x = r4.v;
+  vec3 k4v = schwarzschild_acceleration(r4);
 
-r.x += (k1x + 2 _ k2x + 2 _ k3x + k4x) _ (dt / 6.0);
-r.v += (k1v + 2 _ k2v + 2 _ k3v + k4v) _ (dt / 6.0);
+  r.x += (k1x + 2 * k2x + 2 * k3x + k4x) * (dt / 6.0);
+  r.v += (k1v + 2 * k2v + 2 * k3v + k4v) * (dt / 6.0);
 }
 
 #endif
 ```
 
-Code for color accumulation we decide color based on postion which gives use temperature there and we determine color.
+Code for color accumulation: we determine temperature based on position and map that temperature to RGB color.
 
 ```cpp
 #ifndef DISK_H

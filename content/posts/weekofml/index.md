@@ -21,36 +21,36 @@ tags:
 
 ## Introduction
 
-Tech industry is on steroid with ml the development that took more than 10 yrs are happening less than a year because of AI and many stuff are taken as granted behaves as it is how it is supposed to be but I don't want to take it as granted and as a black box i want to understand it all from the beginning.
+The tech industry is on steroids with ML. Developments that used to take more than 10 years now happen in less than a year because of AI. Many things are taken for granted and treated as magic, but I do not want to treat them as a black box. I want to understand it all from the beginning.
 
 ## Motivation
 
-I was semi unemployed and bored so i dedicated a week for ml to learn it all the way from linear regression to multimodal and state of the art,research on world models.This is my act to document stuff I still don't have habit to document digitally I have a notebook documented and writing this after that week hope you will like it if not i don't even care it's for me.
+I was semi-unemployed and bored, so I dedicated a week to ML. I wanted to learn everything from linear regression to multimodal models and state-of-the-art research on world models. This is my attempt to document things, since I still do not have the habit of documenting digitally. I wrote notes in a physical notebook during that week and am typing this up afterward. Hope you like it; if not, I don't even care, it's for me.
 
 ## Linear Regression (1800)
 
-Linear Regression is simplest fundamental supervised learning algorithm used to model relation between dependent variables and one or more independent variables.The goal is to find the best fitting straight line or hyperplane that represents the association between these variables.
+Linear Regression is the simplest fundamental supervised learning algorithm, used to model the relationship between a dependent variable and one or more independent variables. The goal is to find the best-fitting straight line or hyperplane that represents the association between these variables.
 ![linearregression](/imgs/linearregression.png)
 
-The training process looks like a random line is drawn and error is calculated MSE or RSS and we try to minimize error by changing slope and intercept according to error.
+The training process starts with a random line, calculates the error (using MSE or RSS), and iteratively minimizes that error by adjusting the slope and intercept.
 
 ## K-Nearest Neighbors (1951)
 
-K-Nearest Neighbor is another simplest supervised learning algorithm it is used for classification as well as regression,it's lazy learner algorithm meaning it doesn't actully learns it computes on inferece.
+K-Nearest Neighbors (KNN) is another simple supervised learning algorithm used for both classification and regression. It is a lazy learner algorithm, which means it does not learn a model during training. Instead, it computes predictions at inference time.
 
-Main principle "If it quack and walk like duck it is a duck".
+Main principle: "If it walks like a duck and quacks like a duck, it is a duck."
 
-KNN Classification → majority vote of nearest neighbors.
-KNN Regression → average of nearest neighbors' values.
+KNN Classification → majority vote of the nearest neighbors.
+KNN Regression → average of the nearest neighbors' values.
 ![knn](/imgs/knn.png)
 
-In above example k value was 5 what if k value was 3 it will be classified as circle false so value of k is hyperparameter and tuned according to data during validation step.Other use case is clustering using distance matrix.
+In the example above, the value of $k$ was 5. What if $k$ were 3? It would be classified as a circle instead. So $k$ is a hyperparameter tuned according to the data during the validation step. Another use case is clustering using a distance matrix.
 
 {{< katex >}}
 
 ## Perceptron (1958)
 
-A Perceptron is one of the simplest forms of an artificial neuron and is commonly used for binary classification.It is used when data is linearly separable using a line.
+A Perceptron is one of the simplest forms of an artificial neuron and is commonly used for binary classification. It works when data is linearly separable by a line (or hyperplane).
 ![perceptron](/imgs/perceptron.png)
 
 ### How Does a Perceptron Learn?
@@ -59,7 +59,7 @@ Unlike KNN, which mainly stores the training data, a perceptron actually **learn
 
 During training, it learns:
 
-1. The weights $algorithmw_i$
+1. The weights $w_i$
 2. The bias $b$
 
 #### 1. Compute the Weighted Sum
@@ -106,7 +106,7 @@ One complete pass through the entire training dataset is called an **epoch**.
 
 ## Naive Bayes (1960)
 
-Also supervised learning algorithm based on Bayes theorem. Here, Naive means every variable used is independent.
+Naive Bayes is also a supervised learning algorithm based on Bayes' theorem. Here, "naive" means every feature is assumed to be conditionally independent of the others given the class.
 
 Bayes' theorem describes how we update the probability of an event when we obtain new evidence.
 
@@ -118,13 +118,13 @@ $$
 
 Where:
 
-- $P(A \mid B)$ — probability of $A$ given $B$ (**posterior**)
+- $P(A \mid B)$: probability of $A$ given $B$ (**posterior**)
 
-- $P(B \mid A)$ — probability of $B$ given $A$ (**likelihood**)
+- $P(B \mid A)$: probability of $B$ given $A$ (**likelihood**)
 
-- $P(A)$ — probability of $A$ before observing the evidence (**prior**)
+- $P(A)$: probability of $A$ before observing the evidence (**prior**)
 
-- $P(B)$ — probability of observing $B$ (**evidence**)
+- $P(B)$: probability of observing $B$ (**evidence**)
 
 With conditional independence assumption (Naive Bayes):
 
@@ -153,7 +153,7 @@ $$P(\text{fever} = \text{no}) = \frac{3}{10}$$
 
 #### Step 2: Conditional Probability
 
-How to observe is example for 1st cell we see covid yes and fever yes 2nd cell covid yes fever no and divide them by total no of yes and no in data.
+To compute this, for each feature we count how often it appears with `Fever = Yes` and `Fever = No`, and divide by the total number of `Yes` (7) and `No` (3) rows in the data.
 
 |       | Yes           | No            |
 | ----- | ------------- | ------------- |
@@ -176,56 +176,56 @@ So here probability of person having fever is more than not having fever when ha
 
 ## Backpropagation (1986)
 
-Lets take an example of Multi layer perceptron as.
+Let's take an example of a Multi-Layer Perceptron (MLP):
 ![mlp](/imgs/mlp.png)
 
-How does it learn is Backpropagation it's is the algorithm neural networks use to learn by adjusting weights to reduce prediction errors. It works backwards through the network, calculating how much each weight contributed to the error.
+It learns through Backpropagation, the algorithm neural networks use to adjust weights and reduce prediction errors. It works backward through the network and calculates how much each weight contributed to the error.
 
-The core idea is
+The core idea is:
 
-- Forward Pass: Data flows through network → prediction
-- Calculate Error: Compare prediction to actual answer
-- Backward Pass: Error flows backwards → calculate how much to fix each weight
+- Forward Pass: Data flows through the network → prediction
+- Calculate Error: Compare the prediction to the actual answer
+- Backward Pass: Error flows backward → calculate how much to adjust each weight
 - Update Weights: Adjust weights to reduce error
 
-### The Chain rule:
+### The Chain Rule
 
 The chain rule tells you how to find the total effect when something changes through multiple steps.
 
-In one sentence: If A affects B, and B affects C, then the total effect of A on C = (effect of A on B) × (effect of B on C)
-Lets take a component from our MLP, lets see how weight $w_1z$ affects cost function.
+In one sentence: If A affects B, and B affects C, then the total effect of A on C = (effect of A on B) × (effect of B on C).
+Let's take a component from our MLP and see how weight $w_{1z}$ affects the cost function.
 
 ![chainrule](/imgs/chainrule.png)
 
-The cost depends on w₁z through this path: w₁z → z → a₂ → a₀ → C
+The cost depends on $w_{1z}$ through this path: $w_{1z} \rightarrow z \rightarrow a_0 \rightarrow C$
 
 $$\frac{\partial C}{\partial w_{1z}} = \frac{\partial C}{\partial a_0} \cdot \frac{\partial a_0}{\partial z} \cdot \frac{\partial z}{\partial w_{1z}}$$
 
 **Each term:**
 
-- $\frac{\partial z}{\partial w_{1z}} = a_1$ (because $z=w_1z*a_1+b_z$)
+- $\frac{\partial z}{\partial w_{1z}} = a_1$ (because $z = w_{1z} \cdot a_1 + b_z$)
 - $\frac{\partial a_0}{\partial z} = \sigma'(z)$ (activation slope)
-- $\frac{\partial C}{\partial a_0} = 2(a_0 - y)$ (because $C=(a_0-y)^2$)
+- $\frac{\partial C}{\partial a_0} = 2(a_0 - y)$ (because $C = (a_0 - y)^2$)
 
 **Final gradient:**
-$$\frac{\partial C}{\partial w_{1z}} = (a_0 - y) \cdot \sigma'(z) \cdot a_1$$
-We can apply chain rule according to bias and take out gradient in respect for it.
-Similarly we can derive for $w_11$ Let's take component.
+$$\frac{\partial C}{\partial w_{1z}} = 2(a_0 - y) \cdot \sigma'(z) \cdot a_1$$
+We can apply the chain rule in the same way to compute the gradient with respect to the bias.
+Similarly, we can derive the gradient for $w_{11}$:
 ![chainrule](/imgs/chainrule2.png)
-**Path**: x₁ → H₁→ a₁ → z → a₀ → C
+**Path**: $x_1 \rightarrow H_1 \rightarrow a_1 \rightarrow z \rightarrow a_0 \rightarrow C$
 $$\frac{\partial C}{\partial w_{11}} = \frac{\partial C}{\partial a_0} \cdot \frac{\partial a_0}{\partial z} \cdot \frac{\partial z}{\partial a_1} \cdot \frac{\partial a_1}{\partial H_1} \cdot \frac{\partial H_1}{\partial w_{11}}$$
 
 ## Decision Trees (1986)
 
-A decision tree is a method to make decision based on statement at parent node.If decision tree classifies thing it's called classification tree else if it predicts value it's regression tree.
+A decision tree is a method for making decisions based on conditions at parent nodes. If a decision tree classifies items, it's called a classification tree; if it predicts continuous values, it's a regression tree.
 
-Example
+Example:
 ![decisiontree](/imgs/decisiontree.png)
-It's an example of regression tree as it predicts the value between and below something.
+This is an example of a regression tree, as it predicts continuous values.
 
-### How to make decisiontree or how does it learn
+### How to Build a Decision Tree (How It Learns)
 
-There is a problem on which feature to split first or last there are different ways to do that some of them are:
+The key problem is deciding which feature to split on first. There are several criteria to measure this:
 
 1. **Information Gain (Entropy)** - Measures entropy reduction
 2. **Gini Gain (Gini Index)** - Measures impurity reduction
@@ -319,117 +319,82 @@ $$= 0.94 - 0.694 = 0.246$$
 
 ![decisiontree2](/imgs/decisiontree2.png)
 
+## Recurrent Neural Network (1986)
+
+We saw neural networks for fixed-size inputs, but what if the input has variable length like time-series data (e.g., stock data, power consumption, etc.)? In these cases, we use Recurrent Neural Networks (RNNs).
+
+### RNN Architecture
+
+![rnn](/imgs/rnnarch.png)
+
+Despite this breakthrough, standard RNNs are not used widely on long sequences because of the **vanishing gradient** problem. When we unroll an RNN over many time steps, gradients can shrink toward zero during backpropagation.
+
+### RNN Unrolling (Vanishing/Exploding Gradient)
+
+RNNs are unrolled as follows during training and inference:
+![rnnun](/imgs/rnnunrolling.png)
+
+During backpropagation through time, we repeatedly multiply by the recurrent weight at each step: if it is $< 1$, the gradient shrinks exponentially and vanishes when unrolled too far.
+
+The term $W_2$ appears in the multiplication because, by the chain rule, taking partial derivatives through the unrolled time steps multiplies the local derivatives together. Similarly, if the weight in the unrolling step is $> 1$, it causes an **exploding gradient**.
+
 ## Support Vector Machine (1992-1995)
 
-Support Vector Machine(SVM) is another supervised learning technique for classification and regression task.It tries to find the best hyperplane that separates different classes in the data.The main goal of SVM is to maximize the margin between the two classes. The larger the margin the better the model performs on new and unseen data.
+Support Vector Machine (SVM) is another supervised learning technique for classification and regression tasks. It tries to find the best hyperplane that separates different classes in the data. The main goal of SVM is to maximize the margin between the two classes. The larger the margin, the better the model generalizes to new, unseen data.
 ![svm](/imgs/svm.png)
-Here using svm we try to maximized d as much as possible. The two closest data to hyperplane is called support vectors.
+Using SVM, we try to maximize $d$ as much as possible. The closest data points to the hyperplane are called **support vectors**.
 
-If data is not linearly separatable we use kernel to map then in higher dimenstion space and then use svm
+If data is not linearly separable, we use the kernel trick to map it into a higher-dimensional space and then apply SVM.
 
 ## Bagging (1994)
 
-Is Parallel Ensemble learning technique.Bagging or Bootstrap Aggregating, the idea is to traing multiple base models independently and in parallel on different bootstrapped sample of the training data and Aggregate them.
+Bagging (Bootstrap Aggregating) is a parallel ensemble learning technique. The idea is to train multiple base models independently and in parallel on different bootstrapped samples of the training data, and then aggregate their predictions.
 ![bagging](/imgs/bagging.png)
 
 ## Boosting (1995)
 
-Boosting is a sequential ensemble learning technique.It is a process that uses a set of machine learning algorithms to combine weak learner to form strong learners in order to increase the accuracy of the model.
+Boosting is a sequential ensemble learning technique that combines multiple weak learners to form a strong learner in order to improve model accuracy.
 
-The basic principle behind boosting is to generate multiple weak learners and combine heir prediction to form one strong rule.
+The basic principle behind boosting is to train weak learners sequentially and combine their predictions into one strong rule.
 ![boosting](/imgs/boosting.png)
-If a classifier falsely predicts a data then it is assigned to the next base learner with a higher weight.
-The above example is a type of boosting called adaptive boosting
+If a base learner misclassifies a data point, that point is given a higher weight for the next base learner.
+The example above is a type of boosting called **AdaBoost** (Adaptive Boosting).
 
-## Recurrent Neural Network (1986)
+## Long Short-Term Memory (1997)
 
-We saw Neural networks for constant size of input but what if input is variable size like time series data(eg stock data,power consumption etc).In this cases we use Recurrent Neural Networks.
-
-### RNN architecture
-
-![rnn](/imgs/rnnarch.png)
-
-Although the development it is not used widely because of the problem called vanishing gradient. When we unroll the rnn more it causes vanishing of gradient while backpropagaton
-
-### RNN unrolling (Vanishing/Exploding Gradient)
-
-RNN are unrolled as follow when data ingestion during training or inference.
-![rnnun](/imgs/rnnunrolling.png)
-
-While backpropagaton we multiply weight each time in gradient and if it is < 1 it shrink every time and vanishes if unrolled too much.
-
-Why the term $W_2$ comes in multiply because as in chain rule we take partial diff of summations during unrolling with respect to $W_1$ or layer 1 term and we have $W_1$ terms whose diff is 1 and $W_2$ comes on gradient due to chain rule.Similarly if the weight in unrolling step is greater than 1 it causes exploding gradient.
-
-## Long Short Term Memory (1997)
-
-To solve vanishing gradient problem there comes LSTM(Long Short Term Memory).LSTM is a type of RNN.LSTM uses two paths to make prediction one for long term and other for short term.
+To solve the vanishing gradient problem, **LSTM** (Long Short-Term Memory) was introduced as an improved type of RNN. An LSTM uses two state paths: a cell state for long-term memory and a hidden state for short-term memory.
 
 ![lstm](/imgs/lstm.png)
 
-It's complicated i know but take it one layer at a time and you will get it. The input gate is to determine the long term memory and output gate is to determine short term memory there are two activation function sigmoid and tanh used for different cases.
+It looks complicated, I know, but take it one gate at a time and you'll get it. The forget and input gates control what gets removed from and added to the cell state (long-term memory), while the output gate controls what goes into the hidden state (short-term memory), using sigmoid and tanh activations.
 
-LSTMs are also unrolled for time varying data or data having variables input size.
-
-## Random Forests (2004)
-
-Random forests is one of the bagging method(parallel ensemble learning) where we create bootstrapped dataset and then create decision tree using that bootstrapped data, we repeat these steps multiple times and vote for out while inference. Building decision tree is explained above and also bagging.
-
-For evaluation we use out of bag sample.
-
-Also we can change the number of variables used per step and build random forest evaluate it and then use the one with highest accuracy.
-
-Random forest can also be used for missing value and clustering.
-
-## Gradient Boosting Machine (2001)
-
-It is one of the type of Boosting expalined above.In gradient boosting base learners are generated sequentially in such a way that the present base learner is always more effective than previous one.
-We optimize the loss function of the previous learner.
-
-The 3 components here are :
-
-- Loss function needs to be minimized
-- Weak learner for prediction and forming then strong.
-- Additive model for regularizing loss function.Regularizing loss function means adding an extra penalty to the normal loss so the model is discouraged from becoming unnecessarily complex or having very large weights.
-
-## Restricted Boltzmann Machine (2002)
-
-It it probabilistic unsupervised learning technique mostly used in case of recommendation system.
-It has two layer visible and hidden and they are fully connected trains like regular mlp.
-![rbm](/imgs/rbm.png)
-for example in video recommendation input can be video and hidden layer is learned tenant feature can be type of it and learning can be done through type of video user watches.
-
-## Deep Belief Network (2006)
-
-It is a composition of stack of unsupervised networks such as Restricted Boltzmann Machine.
-The hidden layer in stack first is the visible layer fore the stack second.
-Deep Belief Network has connections with RBM and not between RBMs.
-![dbn](/imgs/dbn.png)
+LSTMs are also unrolled for time-varying data or sequences of variable length.
 
 ## CNNs (1998)
 
-CNNs were introduced by Yann LeCun through famous LeNet-5.The need of CNN can be explained as follow
+CNNs were introduced by Yann LeCun through the famous LeNet-5. The need for CNNs comes down to two main reasons:
 
-- In fully connected network the connections becomes complex and computationally inefficient because of enormous image size
-- A fully connected network doesn't naturally understand that nearby pixels are related.
+- In a fully connected network, connections become massive and computationally inefficient for large images.
+- A fully connected network doesn't naturally understand that nearby pixels are spatially related.
 
-### High level design of Convolution on Neural Nets
+### High-Level Design of Convolutional Neural Networks
 
 ![conv](/imgs/conv.png)
-To explain images goes through convolution layer and feature vector is extracted, the flattened feature vector is passed to Fully connected layer for prediction .
+Images pass through convolutional layers to extract feature maps, and the flattened feature vector is passed to a fully connected layer for prediction.
 
 ### Components of CNNs
 
 #### Padding
 
-As the edge can contribute less to feature as they will be used once only while shifting filter we use padding adding extra layer of pixel usually 0.
+Since edge pixels contribute less to features (because the filter visits them fewer times), we use padding. Padding adds an extra border of pixels, usually 0.
 
 #### Stride
 
-Stride mean what step filter takes while moving both horizontally and vertically.
+Stride is the step size the filter takes when moving horizontally and vertically across the input.
 
 #### Filters
 
-Filters are used for different purpose like edge detection,blur,sharpen,gaussian blue etc and they are also learned during training process.
+Filters are used for purposes like edge detection, blur, sharpen, Gaussian blur, etc., and their values are learned during the training process.
 
 Input Image (6×6)
 
@@ -452,7 +417,7 @@ Filter (3×3)
 
 Output (4×4)
 
-Input \* filter=
+Input \* filter =
 
 |     |     |     |     |
 | --- | --- | --- | --- |
@@ -461,19 +426,19 @@ Input \* filter=
 | 80  | 80  | 80  | 80  |
 | 80  | 80  | 80  | 80  |
 
-##### Formula For Output Height and Width
+##### Formula for Output Height and Width
 
 $$N_{out,h} = \left\lfloor \frac{N_{in,h} - F_h + 2P}{S} \right\rfloor + 1$$
 
 $$N_{out,w} = \left\lfloor \frac{N_{in,w} - F_w + 2P}{S} \right\rfloor + 1$$
 
-where F is Filter size, S is Stride size, P is No of layer of Padding
+where $F$ is filter size, $S$ is stride size, and $P$ is the number of padding layers.
 
-#### Polling Layer
+#### Pooling Layer
 
-It is a way to reduce the spatial size of feature maps while keeping the most important information. Mainly of 2 types Max Polling and Average Polling.
+Pooling reduces the spatial size of feature maps while keeping the most important information. The two main types are **Max Pooling** and **Average Pooling**.
 
-##### Input matrix
+##### Input Matrix
 
 |     |     |     |     |
 | --- | --- | --- | --- |
@@ -482,47 +447,80 @@ It is a way to reduce the spatial size of feature maps while keeping the most im
 | 7   | 2   | 8   | 5   |
 | 1   | 6   | 3   | 9   |
 
-Pool size 2 by 2 and stride of 2
+Pool size 2×2 and stride of 2
 
-##### Output matrix
+##### Output Matrix
 
 |     |     |
 | --- | --- |
 | 9   | 6   |
 | 7   | 9   |
 
-##### Output size
+##### Output Size
 
 $$N_{out,h} = \left\lfloor \frac{N_{in,h} - F_h}{S} \right\rfloor + 1$$
 
 $$N_{out,w} = \left\lfloor \frac{N_{in,w} - F_w}{S} \right\rfloor + 1$$
 
-Padding is not used in pooling generally.
+Padding is generally not used in pooling.
 ![convg](/imgs/convgenerally.png)
-While designing convolution neural network we repeat the stack of conv layer and pool
+When designing a convolutional neural network, we repeat stacks of convolution and pooling layers.
+
+## Gradient Boosting Machine (2001)
+
+Gradient Boosting is a type of boosting (explained above). Base learners are generated sequentially so that each new learner corrects the errors of the previous ones by optimizing the loss function (using gradient descent on residuals).
+
+The 3 main components are:
+
+- A loss function to be minimized
+- A weak learner for making predictions
+- An additive model with regularization to prevent overfitting (adding an extra penalty to the loss so the model is discouraged from becoming unnecessarily complex or having overly large weights)
+
+## Restricted Boltzmann Machine (2002)
+
+A Restricted Boltzmann Machine (RBM) is a probabilistic unsupervised learning technique historically used in areas like recommendation systems.
+It has two layers (visible and hidden) that are fully connected to each other, with no intra-layer connections.
+![rbm](/imgs/rbm.png)
+For example, in video recommendations, the visible input can be videos watched, and the hidden layer learns latent features like genre or style.
+
+## Random Forests (2004)
+
+Random Forests is a bagging method (parallel ensemble learning) where we create bootstrapped datasets and build a decision tree on each, repeating this multiple times and aggregating (voting/averaging) their outputs at inference. (Building decision trees and bagging are explained above.)
+
+For evaluation, we can use out-of-bag (OOB) samples.
+
+We can also tune the number of features considered at each split, evaluate the resulting forest, and pick the configuration with the highest accuracy.
+
+Random forests can also be used for imputing missing values and clustering.
+
+## Deep Belief Network (2006)
+
+A Deep Belief Network (DBN) is a stack of unsupervised networks such as Restricted Boltzmann Machines.
+The hidden layer of the first RBM serves as the visible layer for the second RBM, and so on.
+Connections exist between layers of adjacent RBMs, not within the same layer.
+![dbn](/imgs/dbn.png)
 
 ## AlexNet (2012)
 
-One of the Famous architecture based on CNNs It has 8 layers and nearly 60M parameter
+One of the landmark CNN architectures, AlexNet has 8 learned layers and roughly 60M parameters.
 ![alexnet](/imgs/alexnetarch.png)
-Use [this](https://tensorspace.org/index.html) for visualization
+Use [this](https://tensorspace.org/index.html) for visualization.
 
-## Word2Vec and GloVe(2013-2014)
+## Word2Vec and GloVe (2013-2014)
 
-Word2Vec is a **neural network-based** method that learns word embeddings from large text corpora. Developed by Google in 2013.
+Word2Vec is a **neural network-based** method that learns word embeddings from large text corpora, developed by Google in 2013.
 
-**Main idea:** A word is best understood by the company it keeps (context words around it).
+**Main idea:** A word is best understood by the company it keeps (the context words around it).
 ![word2vec](/imgs/word2vec.png)
 
-So the training process is like we assign 1 to first word and we want network to predict the second word if not we calculate cost using cross entropy loss and adjust weight throught backpropagation.
-This step is followed for each word to predict next word now after training the weight on first layer gives its vector embeddings.Also it's not teddy bear it's softmax ha ha.
-After training we see.
+In training, we feed a word (e.g., as a one-hot vector) and ask the network to predict the surrounding or next word. We calculate the error using cross-entropy loss and adjust the weights through backpropagation. After training, the weights in the hidden or projection layer give us the word embeddings. (Also, it's not a teddy bear, it's softmax, haha.)
+After training, we see:
 ![word2vecg](/imgs/word2vecgraph.png)
-As above the words "Dhoom" and "Dhoom" are close as the are interpreted as similar word as word before them and after are same.
+As shown above, words like "Dhoom" and "Dhoom" end up close together because the words before and after them are similar.
 
-GloVe stands for Global Vector.GloVe is a **matrix factorization-based** method that combines:
+GloVe stands for Global Vectors. GloVe is a **matrix factorization-based** method that combines:
 
-- Global matrix factorization (captures global statistics)
+- Global matrix factorization (captures global corpus statistics)
 - Local context windows (captures local context)
 
 #### Data
@@ -549,8 +547,8 @@ GloVe stands for Global Vector.GloVe is a **matrix factorization-based** method 
 
 $$X \approx WC^T$$
 
-Where $W$ contains word vectors (reduced to 2 dimensions):
-We first randomly assign W and C and try to predict X co-occurrence matrix calcuate error and fix our matrix.
+Where $W$ contains the word vectors (reduced to 2 dimensions):
+We first randomly initialize $W$ and $C$, try to reconstruct the co-occurrence matrix $X$, calculate the error, and update our matrices.
 
 | Word    | Vector         |
 | ------- | -------------- |
@@ -561,9 +559,8 @@ We first randomly assign W and C and try to predict X co-occurrence matrix calcu
 
 #### Key Observation
 
-**physics** and **geeking** have identical co-occurrence patterns → **similar vectors**
-
-Because both appear only with **love** in window of 1.
+**physics** and **geeking** have identical co-occurrence patterns → **similar vectors**,
+because both appear only with **love** in a window of 1.
 
 #### The Intuition
 
@@ -571,184 +568,184 @@ $$\text{Text} \rightarrow \text{Co-occurrence} \rightarrow \text{Matrix} \righta
 
 **A word's meaning is learned from the company it keeps.**
 
-## VGG16 and GoogleNet (2014)
+## VGG16 and GoogLeNet (2014)
 
-They are CNN based architecture VGG16 has 16 layers and about around 138 M parameters .
+Both are CNN-based architectures; VGG16 has 16 weight layers and around 138M parameters.
 ![vgg16](/imgs/vgg16.png)
 
 ## Sequence to Sequence (2014)
 
-Sequence to Sequence is Encoder Decoder based Neural Net. Internally it uses LSTM heavely insider encoder and decoder stack. Used in translation and stuffs.In our example we will see english to spanish translation.
+Sequence to Sequence (Seq2Seq) is an encoder-decoder neural network. Internally, it uses LSTMs inside both the encoder and decoder stacks, commonly for tasks like translation. In our example, we look at English-to-Spanish translation.
 ![seq2seq](/imgs/seq2seq.png)
-It is sequential and slow.We unroll lstm to remember long context.
+It is sequential and slow; we unroll the LSTM to retain longer context.
 
 #### Teacher Forcing
 
-Plugging in the known words and stopping at the known phrase length, rather thean using predicted token for everything if wrong.
-
-## Attention (2015)
-
-Problem with seq2seq is unrolling the LSTMs compresses the entire input sentence into single context vector, it forgets word inputted early on for say 1000 page doc and so.
-
-So the main idea of attention is to add a bunch of new paths from the encoder to the decoder,one per input value,so that each step of the decoder can directly access input values.
-![attention](/imgs/attention.png)
-So the beneift is giving the decoder direct access to different parts of the input sequence instead of forcing all information through one final encoder state.
-
-## ResNet (2015)
-
-- It it a type of CNN containing 152 layers(approx) overcomes vanishing gradient due to grawth of CNNs
-- ResNet include "skip connection" feature which enables training of multiple deep layers(152 layers) without vanishing gradient issues.
-  ![resnet](/imgs/resnet.png)
+Feeding the known ground-truth target token as the next input during training, rather than feeding the model's own (potentially wrong) predicted token.
 
 ## XGBoost (2014)
 
-Advance version of Gradient boosting method that is designed to focus on computaional speed and model efficiency.Supports distributed computation,out of core computing,parallelization,cache optimization
+An advanced implementation of gradient boosting designed for computational speed and model efficiency. It supports distributed computation, out-of-core computing, parallelization, and cache optimization.
 
-## Transformer "Attention is all you need" (2017)
+## Attention (2015)
+
+The problem with basic Seq2Seq is that unrolling LSTMs compresses the entire input sentence into a single fixed-size context vector, causing it to forget early words in long inputs (like a 1,000-page document).
+
+The main idea of Attention is to add direct paths from all encoder states to the decoder (one per input token), so each step of the decoder can look directly at relevant parts of the input.
+![attention](/imgs/attention.png)
+The benefit is giving the decoder direct access to different parts of the input sequence instead of forcing all information through one final encoder state.
+
+## ResNet (2015)
+
+- ResNet is a CNN architecture (up to 152 layers in the original paper) that overcomes the degradation/vanishing gradient problem in very deep networks.
+- It introduces "skip connections" (residual connections), enabling the training of very deep networks without gradients vanishing.
+  ![resnet](/imgs/resnet.png)
+
+## Transformer "Attention Is All You Need" (2017)
 
 ### Architecture
 
-It is neural network with different mechanism to understand properly.Also it contains encoder decoder stack.
+The Transformer is a neural network with a different mechanism for processing sequences in parallel. It also contains an encoder-decoder stack.
 ![attention](/imgs/transformer.png)
 
 ### Components
 
 #### Word Embeddings
 
-I won't talk much just to represent word to number read above in its section.
+I won't go into detail here. Representing words as numbers was covered in the Word2Vec/GloVe section above.
 
 #### Positional Encoding
 
-Position of word matters in sentences like "I eat chicken" and "Chicken eat me" they have same words but completely different meaning so we need to use unique number to represent words position which is done by sine and cosine squiggle alternatively.
+Word order matters in sentences: "I eat chicken" and "Chicken eat me" have the exact same words but completely different meanings. So we add unique positional values to word embeddings, computed using alternating sine and cosine waves.
 
-#### Self Attention
+#### Self-Attention
 
-With self attention we calculate similarity of a word with itself and other Its value Query,key and value are calculated from multiplying the word embedding + Positional encoding with weights.
+With self-attention, we calculate how strongly each word relates to every other word (including itself). The Query, Key, and Value vectors are computed by multiplying the (word embedding + positional encoding) by learned weight matrices.
 ![selfatt](/imgs/selfattention.png)
 
-#### Residual connection
+#### Residual Connection
 
-Ther self attention value is again added with word embedding+positional embedding the connection is called connection residual connection.It is useful because:
+The self-attention output is added back to its input (word embedding + positional encoding). This is called a residual connection. It is useful because:
 
-1. It prevents information Loss
+1. It prevents information loss
 2. It makes learning an identity function easy
 3. It helps gradients flow through deep Transformers
 
-#### Encoder Decoder Attention
+#### Encoder-Decoder Attention
 
-Same like self attention mechanism but we take value and key from encoders and query from decoder and calculate similarity and which give word that has more context and in our example which to translate first.
+Similar to self-attention, except Keys and Values come from the encoder while Queries come from the decoder. This lets the decoder focus on the most relevant parts of the input sentence (e.g., deciding which word to translate next).
 
-In paper "Attention is all you need" stack of 8 self attention was used.
+In the paper *"Attention Is All You Need"*, 6 stacked layers with 8 attention heads were used.
 
-## BERT "Encoder only transformer" (2018)
+## BERT "Encoder-Only Transformer" (2018)
 
-- Encoder only Transformers.
-- It helps cluster similar sentences or even documents.
-- Only use self attention and can create Context aware embedding.
-- The ability to cluster similar sentences and documents is the foundation for something called Retrieval Augumented Generation or RAG.
-- Other cool usecase can be sentiment analysis.
+- Encoder-only Transformer.
+- Useful for clustering similar sentences or documents.
+- Uses bidirectional self-attention to create context-aware embeddings.
+- The ability to embed and cluster similar sentences/documents is a key foundation for Retrieval-Augmented Generation (RAG).
+- Another common use case is sentiment analysis.
 
 #### Training
 
-While training it goes througt 3 passes each of:
+Training typically happens in 2 phases:
 
 1. Pretraining to understand language
-2. Fine tuining to learn specific task.
+2. Fine-tuning to learn a specific task
 
-## GPT series "Decoder only transformer" (2018 onward)
+## GPT Series "Decoder-Only Transformer" (2018 onward)
 
-- Decoder only Transformer
+- Decoder-only Transformer.
 
 ### Training
 
-It uses transfer learning technique
+It uses a transfer learning approach:
 
-1. Pretraining: Train the GPT arch to understand what language is
-2. Finetuning: Uses transfer learning to make GPT architecture perform well on specific task(Transferring knowledge)
+1. Pretraining: Train the GPT architecture to predict next tokens and understand language structure
+2. Fine-tuning: Use transfer learning to adapt the model to a specific task
 
-#### Problem with fine tuining
+#### Problems with Fine-Tuning
 
-- Still too much data required.
-- Overfitting is easy.
-- Not how human learns.
-- Not fluid to understand broad language processing.
+- Still requires a lot of labeled data
+- Easy to overfit
+- Not how humans learn
+- Less fluid for general-purpose language tasks
 
-### Meta learning
+### In-Context / Meta-Learning
 
-1. Zero Shot learning
-   It was introduced in GPT2 perform specific task when given just an instruction and input.
-2. One shot learning
-   Giving 1 example.
-3. Fwe shot learning
-   Giving multiple example.
+1. Zero-shot learning
+   Introduced prominently with GPT-2: performing a specific task given only an instruction and input.
+2. One-shot learning
+   Giving 1 example in the prompt.
+3. Few-shot learning
+   Giving multiple examples in the prompt.
 
-GPT 3 used all of this learning technique.
+GPT-3 popularized all of these prompting techniques.
 
-## Diffusion Model (2015 theory,2020 practical products)
+## Diffusion Models (2015 theory, 2020 practical products)
 
-Diffusion models are generative model used for images generation video generation an so on.
-It really mathematically heavy I will understand it more and write about it in future.
+Diffusion models are generative models used for image generation, video generation, and more.
+They are quite mathematically heavy; I'll study them more deeply and write about them in the future.
 
-### CLIP (By openai)
+### CLIP (by OpenAI)
 
-CLIP Contrastive Language-Image Pre-Training is model by openai whic contains image encoder and text encoder and image with their caption lies close in multi dimensional space I mean a image embedding and it's caption text embedding.
+CLIP (Contrastive Language-Image Pre-Training) is a model by OpenAI that contains an image encoder and a text encoder. An image and its matching caption are mapped close together in a shared multimodal embedding space.
 ![clip](/imgs/clip.png)
 
-### General Algorithm for Training Diffusion models
+### General Algorithm for Training Diffusion Models
 
 ![diffusion](/imgs/diffusion.png)
 
 ## Multimodal Models (2020)
 
-- Here in multimodal modal refers different data modality.
-- Different technique were used to support multimodal some are:
+- Here, "multimodal" refers to handling different data modalities (text, image, audio, etc.).
+- Different techniques are used to support multimodality, including:
 
-1. Feature level fusion
+1. Feature-level fusion
    ![flvlf](/imgs/featurelvlfusion.png)
-2. Native Multimodality
+2. Native multimodality
    ![native](/imgs/native.png)
 
-## Lightweight Distillation,quantization(2020)
+## Lightweight Distillation & Quantization (2020)
 
 ### Distillation
 
-The process of transferring knowledge from a larger often more complex model refered to as the teacher to a similar more efficient model.
+The process of transferring knowledge from a larger, more complex model (referred to as the teacher) to a smaller, more efficient model (the student).
 ![distillation](/imgs/distillation.png)
 
 ### Quantization
 
-Is the process of mapping input value from a large set of output value in as smaller set.Reducing the precision of weight value in neural nets.Also the activation function.
-Example reducing from FP32 to INT8.One cool engineering project using it is [Airllm](https://github.com/lyogavin/airllm)
+Quantization maps values from a high-precision set to a smaller, lower-precision set. It reduces the precision of weights (and often activations) in neural networks.
+For example, reducing from FP32 to INT8. One cool engineering project using it is [AirLLM](https://github.com/lyogavin/airllm).
 
-## World Model and JEPA (2022)
+## World Models and JEPA (2022)
 
-LeCun's Philosophy "Real Intelligence does not start in language. It starts in the world."
-Development of JEPA follows the usage of multiple stepping stones like Siamese Network,Representation collapse,Barlow Twins.
+LeCun's philosophy: "Real intelligence does not start in language. It starts in the world."
+The development of JEPA builds on stepping stones like Siamese Networks, avoiding representation collapse, and Barlow Twins.
 
-**World Model** let's put it in this way common sense can be seen as a collection of models of the world that can tell an agent what is likely,what is plausible and what is impossible.Using such models, we can learn new skills with very few trials. We can predict consequences, reason and plan.
+**World Model:** Put simply, common sense can be seen as a collection of internal models of the world that tell an agent what is likely, what is plausible, and what is impossible. Using such models, an agent can learn new skills with very few trials, predict consequences, reason, and plan.
 
 **JEPA** stands for Joint Embedding Predictive Architecture.
 
-As the name suggest we observe environment at time x(t) pass it through encoder for embedding and try to predict embedding at x(t+1) also observe at x(t+1) and try to minimize prediction error. In this process the network learn the world model.Eg trying to predict what comes next in dash cam of camera.
+As the name suggests, we observe the environment at time $x(t)$, pass it through an encoder to get an embedding, and try to predict the embedding at $x(t+1)$. We also encode the actual $x(t+1)$ and minimize prediction error in embedding space. Through this process, the network learns a world model (for example, predicting what happens next in dashcam video).
 ![jepa](/imgs/jepa.png)
 
-### V-JEPA and VLM(Vison Language Models) and VLA(Vision Language Action) and VL-JEPA
+### V-JEPA, VLMs, VLAs, and VL-JEPA
 
-LeCun puts an interesting idea "How can an agent perform task if it doesn't know the consequences of it's action?"
+LeCun asks an interesting question: "How can an agent perform a task if it doesn't know the consequences of its actions?"
 
-He says the JEPA will be developed for different task than llm like vision stuffs physical intelligence and slowly it will replace llm he says we achieved intelligence in language first which is not natural like in human we achieve it in vision or on experience(eg gravity touch and so).
+He argues that JEPA-style architectures are suited for physical intelligence and visual understanding rather than purely text-based LLMs, noting that humans develop intelligence through vision and physical experience (gravity, touch, etc.) before language.
 
 #### V-JEPA and VLM
 
-Both are made to understand image and video properly.CLIP from openai is example of VLM.In V-JEPA the network doesn't learn anything about language just visuals.
+Both aim to understand images and video. CLIP from OpenAI is an example of a VLM. In V-JEPA, the network does not learn language, only visual representations.
 JEPA/VL-JEPA research has demonstrated strong parameter/data efficiency in specific controlled benchmarks, while V-JEPA itself is primarily a visual representation/world-modeling approach rather than a direct VLM competitor.
 
-#### Problem with VLA
+#### Problems with VLA
 
 - Difficulty of scaling behavior cloning
 - Lack of explicit planning
 
-Both are tried to be solve by world model.
+World models aim to solve both of these issues.
 
 ## Reference
 

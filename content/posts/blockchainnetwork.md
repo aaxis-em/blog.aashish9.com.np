@@ -20,51 +20,53 @@ tags:
 
 ## Back Story
 
-Hey, Are you curious? Curious enough to question things around you, Curious enough to dig deeper to it's core, Curious enough to learn more than other, Curious enough to break things and join them back.
+Hey, are you curious? Curious enough to question things around you, curious enough to dig deeper to their core, curious enough to learn more than others, curious enough to break things and put them back together?
 
-My answer is I don't know, sometime I am and sometime I'm not and It is a story when I was one. I was looking to white paper of bitcoin and learning how is the network self sustaining and reliable in itself. I was chatting with llm to know about it more what are the types of blockchain network architecture. This post is just about one of the architecture called mining pool setup.
+My answer is: I don't know. Sometimes I am and sometimes I'm not, and this is a story from when I was. I was reading the Bitcoin whitepaper to learn how the network stays self-sustaining and reliable. I also chatted with an LLM to learn about different blockchain network architectures. This post covers one of those architectures, called a mining pool setup.
 
 ## Introduction
 
-In the mentioned architecture Blockchain network is divided in basically 4 parts and they are:
+In the mentioned architecture, the blockchain network is divided into 4 basic parts:
 
 - Seed Server
 - Full Node
 - Miners
-- User And Wallet
+- User and Wallet
 
-Below is the the diagram representation of it.
+Below is a diagram representing this setup:
 ![concept](/images/nodes.png)
 
-Now let me explain each parts
+Now let me explain each part:
 
 - Seed Server:
-  A seed server (sometimes called a DNS seed) is basically a special server that helps a new node find other peers when it first joins the network.So it keep track of node that may be active.
+  A seed server (sometimes called a DNS seed) is a special server that helps a new node find other peers when it first joins the network, keeping track of nodes that may be active.
 
 - Full Node:
-  Full node stores entire blockchain,it also maintain mempool of transactions that are to be mined.It is main component to participate in peertopeer networking,connects multiple peers shares tranactions broadcast if hash sent by miner.
+  A full node stores the entire blockchain and keeps a mempool of transactions waiting to be mined. It is the main component in peer-to-peer networking. It connects to multiple peers, shares transactions, and broadcasts blocks/hashes found by miners.
 
-- Miners
-  Miner task is to find hash for transactions. Multiple miners compete for finding hash first after finding hash they broadcast it to connected nearby full node.
+- Miners:
+  A miner's task is to find a valid hash for transactions. Multiple miners compete to find the hash first, and once found, they broadcast it to a connected nearby full node.
 
-- User and Wallet
-  It is a component to initiate transaction.
+- User and Wallet:
+  The component used to initiate transactions.
 
 ## Working
 
-Let's talk about how these components works together:
+Let's talk about how these components work together:
 
-- When a user initiate a transaction eg: A send 2btc to B,Wallet send that transaction to full node through http/websocket or tcp if wallet is also a node
-- Now full node receives that transaction it validates it like if user A hash that btc or not and prepares transaction, it appends transaction to mempool and Gossips to all its' peers. Peers can be miners or other full nodes.
-- If the receiving node is miner they go for finding the hash according to the difficulty of blockchain else if it is other full node it also appends transaction to its full node and regossips it to connected node this gossip is done in TCP.
-- Let's assume miner1 found hash it immediately broadcast that hash to the connected near full node and full node rebroadcast to other connected nodes.
-- Now on receiving hash full node verifies the hash.As it is **Hard to find,easy to verify**. Full node then appends that block with hash to rewards the miner with fee.
+- When a user initiates a transaction (e.g., A sends 2 BTC to B), the wallet sends that transaction to a full node over HTTP/WebSocket, or TCP if the wallet is also a node.
+- When the full node receives that transaction, it validates it (e.g., checking whether user A actually has that BTC), prepares the transaction, appends it to its mempool, and gossips it to all its peers. Peers can be miners or other full nodes.
+- If the receiving node is a miner, it works to find a hash that meets the blockchain's difficulty target. If it is another full node, it appends the transaction to its own mempool and re-gossips it to its connected peers over TCP.
+- Suppose `miner1` finds a valid hash: it immediately broadcasts that hash to its connected nearby full node, which then rebroadcasts it to other connected nodes.
+- Upon receiving the hash, the full node verifies it, since it is **hard to find, easy to verify**. The full node then appends that block with the hash and rewards the miner with the fee.
 
-## Implementaion
+## Implementation
 
-I tried to implement this flow of every components as close I could get. Its' not anywhere close to perfection but I mean I tried my best. Golang is used for implemention. Every component is contenerized and every container have same externall network called blockchain-network so that each components can communicate with each other.More technical details of it can be seen through below repo link
+I tried to implement this flow for every component as closely as I could. It's not anywhere close to perfection, but I tried my best. Go is used for the implementation. Every component is containerized, and every container shares the same external Docker network called `blockchain-network` so each component can communicate with the others. More technical details can be found in the repo link below.
 
-Seed server
+### Seed Server
+
+The seed server acts as the entry point for new peers. It exposes `POST /` (`NewReq`) to register a node and return an existing peer to connect to, plus a background `checker()` goroutine that pings registered nodes every 30 seconds and removes unreachable ones.
 
 ```golang
 func NewReq(w http.ResponseWriter, r *http.Request) {
@@ -192,7 +194,11 @@ func main() {
 }
 ```
 
-Tcp header handle
+### TCP Framing and Message Handler
+
+Peers communicate over TCP using a custom 8-byte big-endian header: 4 bytes for the message type and 4 bytes for the payload length. `HandleClient` reads this header, validates the payload size, and routes the message:
+- `MsgTypeGossip`: unmarshals the transaction, checks `txSet` to skip duplicates, and starts mining in a new goroutine.
+- `MsgTypeBroadcast`, `MsgTypeConnect`, and `MsgTypeReqTx`: handle peer announcements, mined block broadcasts, and transaction requests.
 
 ```golang
 func (peers PeersMap) HandleClient(conn net.Conn) {
@@ -291,7 +297,9 @@ func (peers PeersMap) HandleClient(conn net.Conn) {
 }
 ```
 
-Mining code
+### Proof-of-Work Mining
+
+`Mine` brute-forces a `pow` nonce by appending it to the raw transaction string and computing its SHA-256 hash (`CalculateHash`). It keeps incrementing `pow` until the hex hash starts with `difficulty` leading zeros, then sends the winning hash and nonce back through the `foundhash` channel.
 
 ```golang
 func CalculateHash(rawtx string, pow int) string {
@@ -313,7 +321,9 @@ func Mine(rawtx string, difficulty int, foundhash chan string) {
 }
 ```
 
-Broadcast the hash
+### Broadcasting the Mined Hash
+
+Once a miner finds a valid hash, `BroadCast` packs `id + "|" + hash` behind an 8-byte `MsgTypeBroadcast` header and sends the frame to every peer in `peers`, locking each peer's mutex (`peerConn.Mu`) before writing to its TCP connection.
 
 ```golang
 func (peers PeersMap) BroadCast(hash string, id string) {
