@@ -99,34 +99,126 @@ Operates at the application layer (also known as an Application Load Balancer). 
 
 ### L4 vs. L7 Trade-Offs
 
-| Trade-off              | L4 (Layer 4)                                                          | L7 (Layer 7)                                                           |
-| ---------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| **Performance**        | Faster with lower latency (no packet payload inspection)              | Slightly slower due to TLS termination and payload inspection          |
-| **Resource Usage**     | Low CPU and memory usage                                              | Higher CPU and memory usage from parsing requests                      |
-| **Complexity**         | Simple setup and minimal configuration                                | More complex configuration and rule management                         |
-| **Routing Capability** | Basic routing by IP address and TCP/UDP port only                     | Smart routing by URL path, headers, cookies, and request method        |
-| **Security**           | Basic packet filtering and DDoS mitigation at the network level       | Stronger app-level security (WAF, TLS termination, request inspection) |
-| **Health Checks**      | Basic TCP/UDP port checks                                             | Deep application-level checks (e.g., HTTP `/health` status codes)      |
-| **Scalability**        | Scales easily to very high throughput and millions of connections     | Scales well, though requires more compute as traffic grows             |
-| **Flexibility**        | Low flexibility; works with any TCP/UDP protocol without knowing it   | High flexibility for microservices, A/B testing, and canary deploys    |
+| Trade-off              | L4 (Layer 4)                                                        | L7 (Layer 7)                                                           |
+| ---------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **Performance**        | Faster with lower latency (no packet payload inspection)            | Slightly slower due to TLS termination and payload inspection          |
+| **Resource Usage**     | Low CPU and memory usage                                            | Higher CPU and memory usage from parsing requests                      |
+| **Complexity**         | Simple setup and minimal configuration                              | More complex configuration and rule management                         |
+| **Routing Capability** | Basic routing by IP address and TCP/UDP port only                   | Smart routing by URL path, headers, cookies, and request method        |
+| **Security**           | Basic packet filtering and DDoS mitigation at the network level     | Stronger app-level security (WAF, TLS termination, request inspection) |
+| **Health Checks**      | Basic TCP/UDP port checks                                           | Deep application-level checks (e.g., HTTP `/health` status codes)      |
+| **Scalability**        | Scales easily to very high throughput and millions of connections   | Scales well, though requires more compute as traffic grows             |
+| **Flexibility**        | Low flexibility; works with any TCP/UDP protocol without knowing it | High flexibility for microservices, A/B testing, and canary deploys    |
 
 ## SSL, TLS, and HTTPS
 
+### HTTPS
+
+HTTPS is an extension of the HTTP protocol.
+![https](/imgs/https.png)
+
+In HTTPS, data is encrypted using TLS (Transport Layer Security).
+
+Note: SSL is an older, obsolete predecessor to TLS, so we will skip it here.
+
+### TLS
+
+We use many platforms like Twitter and Instagram. If our data were not encrypted between those servers and our devices, anyone in the middle could read it. That is scary, right? To protect it, the internet uses TLS. Let's see how it works.
+![tls](/imgs/tls.png)
+
+#### 1. TCP Handshake
+
+Before any encryption happens, the browser and server open a reliable TCP connection using the standard three-way handshake:
+
+- The browser sends `SYN`.
+- The server replies with `SYN+ACK`.
+- The browser sends `ACK`.
+
+Once this completes, the connection is established.
+
+#### 2. Certificate Check
+
+Next, the browser and server introduce themselves and verify identity using asymmetric encryption:
+
+- The browser sends `ClientHello` (with supported TLS versions and cipher suites).
+- The server replies with `ServerHello`, its SSL/TLS certificate (containing its public key), and `ServerHelloDone`.
+- The browser checks the certificate against trusted Certificate Authorities (CAs) to confirm the server is genuine.
+
+#### 3. Key Exchange
+
+Asymmetric encryption is slow for bulk data, so both sides agree on a shared symmetric session key:
+
+- The browser generates a pre-master secret, encrypts it with the server's public key, and sends it in `ClientKeyExchange` (or exchanges ECDHE parameters).
+- Only the server can decrypt it using its private key. Both sides then derive the same symmetric session key.
+- The browser sends `ChangeCipherSpec` and `Finished` to switch to encrypted mode.
+- The server replies with `ChangeCipherSpec` and `Finished`.
+
+#### 4. Data Transfer
+
+Now both sides use the shared symmetric session key to encrypt and decrypt all HTTP traffic safely.
+
 ## Virtualization
+
+- With bare-metal ("serverful") setups, horizontal scaling is slow because you must install dependencies and configure the OS on each machine.
+- To speed this up, we package the app and its OS into a Virtual Machine (VM) and deploy it across servers.
+- Virtualization is heavy because it runs a full OS inside another OS, which led to the need for containerization.
+
+![Virtualization](/imgs/virtualization.png)
 
 ## Containerization
 
+- A container is like a lightweight VM: it shares the host OS kernel while keeping application dependencies isolated.
+- Container orchestration manages containers across a cluster of servers.
+- When you push a new feature, the orchestrator stops old containers and starts new ones gradually, which is called a **Rolling Update**.
+- Kubernetes was built on lessons from Google's Borg to orchestrate containers at scale.
+
+![container](/imgs/container.png)
+
 ## Serverless
+
+Serverless means you do not manage servers directly (for example, AWS Lambda). A Lambda function runs on each request and shuts down afterward.
+
+### AWS Lambda
+
+#### Pros
+
+- Cheap: 1 million requests cost $0.20
+
+#### Cons
+
+- Cold starts
+- Max execution duration of 15 minutes
+- DDoS cost amplification risk
+- Vendor lock-in
+- Stateless by design
 
 ## Microservice Architecture
 
+Microservice architecture splits a large application into small, independent services. Each service handles one specific business capability (such as authentication, billing, or notifications), owns its own data, and communicates with other services over a network using APIs or message queues. This lets teams build, deploy, and scale each service independently instead of managing one large monolith.
+![us](/imgs/microservice.png)
+
 ## Scaling Data Storage
+
+- A single data storage unit (on disk or in memory) becomes a single point of failure if you do not scale it.
+
+![datastoragescale](/imgs/datastoragescale.png)
+
+- Once you scale a database across multiple nodes, keeping data consistent becomes a major challenge.
+- You can achieve eventual consistency using a master-slave (primary-replica) setup, since writes take time to propagate. Writes go only to the master, while reads come from the nearest replica. However, if the master crashes, writes stop, and having a single write master limits write scalability.
+  ![masterslave](/imgs/masterslave.png)
+  To solve these limits, we use peer-to-peer (P2P) state management. It offers high availability with eventual consistency. Common P2P approaches include:
 
 ### Broadcast
 
+A node sends every state update directly to all other nodes in the cluster. It is simple to implement, but it does not scale well because network traffic grows rapidly as you add more nodes.
+
 ### Eager Broadcast
 
+When a node receives a new update, it immediately forwards that update to its connected peers without waiting. This spreads updates quickly, though it can create duplicate messages in mesh topologies.
+
 ### Gossip Protocol
+
+Each node periodically picks a few random peers and exchanges its latest state updates with them, much like spreading rumors. Within a few rounds, the update reaches every node in the cluster. It scales well to large clusters and handles node failures gracefully, at the cost of eventual (not instant) consistency.
 
 ## Content Delivery Network (CDN)
 
