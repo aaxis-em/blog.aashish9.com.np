@@ -211,20 +211,41 @@ Microservice architecture splits a large application into small, independent ser
 ### Broadcast
 
 A node sends every state update directly to all other nodes in the cluster. It is simple to implement, but it does not scale well because network traffic grows rapidly as you add more nodes.
+![broadcast](/imgs/broadcast.png)
+
+If both the sender and receiver fail at the same time, the message is lost.
 
 ### Eager Broadcast
 
 When a node receives a new update, it immediately forwards that update to its connected peers without waiting. This spreads updates quickly, though it can create duplicate messages in mesh topologies.
+![eagerbroadcast](/imgs/eagerbroadcast.png)
 
 ### Gossip Protocol
 
 Each node periodically picks a few random peers and exchanges its latest state updates with them, much like spreading rumors. Within a few rounds, the update reaches every node in the cluster. It scales well to large clusters and handles node failures gracefully, at the cost of eventual (not instant) consistency.
+![gossip](/imgs/gossip.png)
+Each node sends data only to a small set of peers (fan-out), and eventually it propagates to all nodes.
 
 ## Content Delivery Network (CDN)
 
-## Caching
+Sending all requests from different regions directly to a single load balancer creates high latency and overload, so we place a CDN in front of the load balancer.
+Anycast assigns the same IP address to multiple edge servers, routing each user to the nearest one.
+![cdn](/imgs/cdn.png)
+
+CDNs solve this by caching content closer to users based on regional request patterns.
 
 ## Bloom Filters
+
+Consider the problem of username lookup. In a huge system, querying the database for every check will overload it. So how do we solve this?
+
+A simple approach is a HashMap, but it uses too much memory (space complexity). Bloom filters come to the rescue.
+
+A Bloom filter can have **false positives**, but **never false negatives**:
+
+- If the Bloom filter says **"not present"**, the username is **available for sure**.
+- If the Bloom filter says **"present"**, the username **may be taken** (check the database to confirm).
+
+### How Do Bloom Filters Work?
 
 ## Event Sourcing
 
