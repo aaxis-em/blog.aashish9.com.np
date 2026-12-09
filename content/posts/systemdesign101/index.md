@@ -1,5 +1,5 @@
 ---
-title: "System Design 101"
+title: "System Design for hacker"
 showTableOfContents: true
 date: 2026-11-29
 draft: false
@@ -247,7 +247,31 @@ A Bloom filter can have **false positives**, but **never false negatives**:
 
 ### How Do Bloom Filters Work?
 
+A Bloom filter has two main components:
+
+1. **Hash Functions**
+
+   Suppose a user takes the username `@aaxis-em`. We pass it through hash functions, which output numbers (indices).
+   ![hashfuncbloom](/imgs/hashfuncbloom.png)
+
+2. **Bit Array (Buckets)**
+
+   We take those indices and set the matching positions in a bit array (of size 10 here) to `1`.
+   ![bucketbloom](/imgs/bucketbloom.png)
+   When a new user tries to claim `@aaxis-em`, we pass it through the same hash functions and check those positions. Because all of them are `1`, the filter reports that `@aaxis-em` may already be taken. On the other hand, if the hash indices point to even a single `0` in the bit array, that username has never been stored, so it is available for sure.
+
+Here is how much memory a Bloom filter needs at a 1% false-positive rate:
+
+| Expected users | False-positive rate | Required bits | Memory |
+| -------------: | ------------------: | ------------: | -----: |
+|      1 million |                  1% |   9.6 million | 1.2 MB |
+|     10 million |                  1% |    96 million |  12 MB |
+|    100 million |                  1% |   960 million | 120 MB |
+|      1 billion |                  1% |   9.6 billion | 1.2 GB |
+
 ## Event Sourcing
+
+It's hart to manintain state what's the state in database which suggest the need of event sourcing.
 
 ### Event Log (Append-Only Log)
 
