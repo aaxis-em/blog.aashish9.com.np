@@ -10,4 +10,19 @@ mainSections = ["posts"]
   layout = "list"
 
 [article]
-showTableOfContents = true
+  showTableOfContents = true
+  showViews = true
+  showLikes = true
+
+[list]
+  showViews = true
+  showLikes = true
+
+[firebase]
+  apiKey = "AIzaSyBlmlKIBnbdnPZKSf5bxteGxUyc_ly3QF8"
+  authDomain = "blog-2afbc.firebaseapp.com"
+  projectId = "blog-2afbc"
+  storageBucket = "blog-2afbc.firebasestorage.app"
+  messagingSenderId = "974041530634"
+  appId = "1:974041530634:web:d969bfaab1387b0271baf3"
+  measurementId = "G-1YY5PY87LL"
