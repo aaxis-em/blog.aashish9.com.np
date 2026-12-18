@@ -7,19 +7,19 @@ draft: false
 
 ## Introduction
 
-This post covers common challenges when running software at scale and ways to solve them. System design is not hardcoded or fixed. It evolves over time and differs across platforms depending on their traffic patterns. The main objectives of system design are:
+Operating software at scale brings a different set of problems than running it on a single machine. System design is never fixed; it changes based on traffic patterns and platform needs. Two main goals drive most designs:
 
-- To scale the system
-- To make it robust
+- Scale the system as demand grows
+- Keep it reliable when things fail
 
-We can explain this with a simple example: Netflix and YouTube. Both are video streaming platforms, but their traffic patterns are different.
+Take Netflix and YouTube. Both stream video, yet their traffic patterns look very different.
 
 | Aspect       | Netflix                                                           | YouTube                                                 |
 | ------------ | ----------------------------------------------------------------- | ------------------------------------------------------- |
 | **Traffic**  | You can predict traffic spikes and pre-scale (deterministic)      | Hard to predict directly; estimated with ML and signals |
 | **Solution** | Pre-load the CDN with the first few minutes of a movie at release | Pre-warm servers continuously                           |
 
-System design is all about pros, cons, and trade-offs.
+System design comes down to pros, cons, and trade-offs.
 
 ## Motivation
 
@@ -57,24 +57,24 @@ Calculations:
 
 ## Scaling
 
-Scaling means letting a system handle more demand while keeping performance, reliability, and cost acceptable. The two basic types of scaling are:
+As demand grows, a system needs to keep up without breaking its latency, uptime, or budget. There are two basic ways to scale:
 
 ### Vertical Scaling
 
-Vertical scaling (scaling up) means adding more resources, such as CPU, RAM, or faster storage, to an existing machine. You keep the same single server and make it more powerful.
+Vertical scaling (scaling up) means upgrading an existing machine with more CPU, RAM, or faster storage. You keep one server and make it stronger.
 
 #### Cons
 
 - Downtime when adding resources
-- Hardware limits: you eventually hit the maximum capacity of a single machine, and physical limits like heat dissipation stop you from packing more transistors indefinitely
+- Hardware limits: you eventually hit the maximum capacity of a single machine, and heat dissipation limits how many transistors you can pack onto a chip
 
 ### Horizontal Scaling
 
-Horizontal scaling (scaling out) means adding more machines to your pool of resources and distributing the workload across them. Instead of relying on one large server, multiple smaller servers work together as a single system.
+Horizontal scaling (scaling out) means adding more machines to your pool and spreading the workload across them. Multiple smaller servers work together as one system.
 
 #### Cons
 
-- Requires a load balancer, which adds a layer of complexity
+- Requires a load balancer, which adds complexity
 
 ## Load Balancing
 
@@ -123,22 +123,20 @@ Note: SSL is an older, obsolete predecessor to TLS, so we will skip it here.
 
 ### TLS
 
-We use many platforms like Twitter and Instagram. If our data were not encrypted between those servers and our devices, anyone in the middle could read it. That is scary, right? To protect it, the internet uses TLS. Let's see how it works.
+We use platforms like Twitter and Instagram every day. Without encryption between those servers and our devices, anyone in the middle could read the traffic. That is why the internet uses TLS.
 ![tls](/imgs/tls.png)
 
 #### 1. TCP Handshake
 
-Before any encryption happens, the browser and server open a reliable TCP connection using the standard three-way handshake:
+Before any encryption happens, the browser and server open a TCP connection with a three-way handshake:
 
 - The browser sends `SYN`.
 - The server replies with `SYN+ACK`.
 - The browser sends `ACK`.
 
-Once this completes, the connection is established.
-
 #### 2. Certificate Check
 
-Next, the browser and server introduce themselves and verify identity using asymmetric encryption:
+Next, the browser and server introduce themselves and verify identity with asymmetric encryption:
 
 - The browser sends `ClientHello` (with supported TLS versions and cipher suites).
 - The server replies with `ServerHello`, its SSL/TLS certificate (containing its public key), and `ServerHelloDone`.
@@ -146,16 +144,16 @@ Next, the browser and server introduce themselves and verify identity using asym
 
 #### 3. Key Exchange
 
-Asymmetric encryption is slow for bulk data, so both sides agree on a shared symmetric session key:
+Asymmetric encryption is too slow for bulk data, so both sides agree on a shared symmetric session key:
 
 - The browser generates a pre-master secret, encrypts it with the server's public key, and sends it in `ClientKeyExchange` (or exchanges ECDHE parameters).
-- Only the server can decrypt it using its private key. Both sides then derive the same symmetric session key.
+- Only the server can decrypt it with its private key. Both sides then derive the same symmetric session key.
 - The browser sends `ChangeCipherSpec` and `Finished` to switch to encrypted mode.
 - The server replies with `ChangeCipherSpec` and `Finished`.
 
 #### 4. Data Transfer
 
-Now both sides use the shared symmetric session key to encrypt and decrypt all HTTP traffic safely.
+Both sides now encrypt and decrypt all HTTP traffic using that shared symmetric session key.
 
 ## Virtualization
 
@@ -176,7 +174,7 @@ Now both sides use the shared symmetric session key to encrypt and decrypt all H
 
 ## Serverless
 
-Serverless means you do not manage servers directly (for example, AWS Lambda). A Lambda function runs on each request and shuts down afterward.
+You run code without managing servers directly (for example, AWS Lambda). A Lambda function spins up for each request and shuts down afterward.
 
 ### AWS Lambda
 
@@ -194,7 +192,7 @@ Serverless means you do not manage servers directly (for example, AWS Lambda). A
 
 ## Microservice Architecture
 
-Microservice architecture splits a large application into small, independent services. Each service handles one specific business capability (such as authentication, billing, or notifications), owns its own data, and communicates with other services over a network using APIs or message queues. This lets teams build, deploy, and scale each service independently instead of managing one large monolith.
+Instead of one large monolith, you split an application into small, independent services. Each service handles a single capability (like auth, billing, or notifications), owns its own data, and talks to other services over APIs or message queues. Teams can build, deploy, and scale each piece on its own.
 ![us](/imgs/microservice.png)
 
 ## Scaling Data Storage
@@ -271,7 +269,7 @@ Here is how much memory a Bloom filter needs at a 1% false-positive rate:
 
 ## Event Sourcing
 
-It's hart to manintain state what's the state in database which suggest the need of event sourcing.
+Tracking the current state directly in a database gets messy as systems grow, which is where event sourcing comes in.
 
 ### Event Log (Append-Only Log)
 

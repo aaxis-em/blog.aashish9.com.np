@@ -56,7 +56,7 @@ $$
 
 where h is a constant representing angular momentum per unit mass, and r̂ is the radial unit vector. Integration of this system produces a trajectory x⃗(T), where T is an abstract time parameter distinct from Schwarzschild coordinate time t and proper time (which does not exist for photons). This trajectory parametrizes the lightlike geodesic.
 
-### WorkFlow
+### Workflow
 
 The renderer operates on a per-pixel basis. For each pixel:
 

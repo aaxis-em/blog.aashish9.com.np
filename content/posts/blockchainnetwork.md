@@ -26,17 +26,17 @@ My answer is: I don't know. Sometimes I am and sometimes I'm not, and this is a 
 
 ## Introduction
 
-In the mentioned architecture, the blockchain network is divided into 4 basic parts:
+In this architecture, the blockchain network has 4 basic parts:
 
 - Seed Server
 - Full Node
 - Miners
 - User and Wallet
 
-Below is a diagram representing this setup:
+Here is how they fit together:
 ![concept](/images/nodes.png)
 
-Now let me explain each part:
+What each part does:
 
 - Seed Server:
   A seed server (sometimes called a DNS seed) is a special server that helps a new node find other peers when it first joins the network, keeping track of nodes that may be active.
@@ -62,7 +62,7 @@ Let's talk about how these components work together:
 
 ## Implementation
 
-I tried to implement this flow for every component as closely as I could. It's not anywhere close to perfection, but I tried my best. Go is used for the implementation. Every component is containerized, and every container shares the same external Docker network called `blockchain-network` so each component can communicate with the others. More technical details can be found in the repo link below.
+I tried to implement this flow as closely as I could. It's nowhere near perfect, but I gave it my best shot. Everything is written in Go, and each component runs in its own container on a shared external Docker network called `blockchain-network` so they can talk to each other. More technical details are in the repo linked at the end.
 
 ### Seed Server
 

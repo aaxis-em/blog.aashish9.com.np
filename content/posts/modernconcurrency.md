@@ -22,7 +22,7 @@ tags:
 
 ## Introduction
 
-Concurrency is one of the most powerful tools in modern programming, enabling applications to perform multiple tasks simultaneously and make efficient use of multi-core processors. This guide explores C++ concurrency from the ground up, covering everything from basic threading to advanced synchronization primitives.
+Concurrency lets a program run multiple tasks at the same time and put multi-core CPUs to work. These notes cover C++ concurrency from basic threads up through synchronization primitives and async futures.
 
 ---
 
@@ -593,12 +593,12 @@ TSan checks shadow memory during execution and reports any detected race conditi
 
 ## Conclusion
 
-Modern C++ provides powerful concurrency primitives that make writing efficient multi-threaded applications more accessible than ever. From basic threading with `std::thread` to advanced synchronization with condition variables and semaphores, the C++ Standard Library offers the tools needed to build robust concurrent systems.
+Between `std::thread`, `std::jthread`, atomics, condition variables, and C++20 semaphores, the C++ Standard Library gives you what you need to write multi-threaded code without reaching for third-party libraries.
 
-Remember the key principles:
+A few habits to keep in mind:
 
-- Use RAII-style wrappers (`lock_guard`, `unique_lock`) to prevent deadlocks
-- Prefer atomic operations for simple types
-- Use condition variables to avoid CPU-wasting spin locks
-- Match your threading strategy to your workload (CPU-bound vs I/O-bound)
-- Always test with Thread Sanitizer to catch race conditions
+- Use RAII wrappers (`lock_guard`, `unique_lock`) so exceptions or early returns cannot leave a mutex locked
+- Prefer `std::atomic` for simple counters and flags
+- Use condition variables instead of busy-waiting in a loop
+- Size your thread count to the workload (CPU-bound vs. I/O-bound)
+- Run Thread Sanitizer (`-fsanitize=thread`) to catch data races early

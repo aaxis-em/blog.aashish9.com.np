@@ -172,7 +172,7 @@ $$P(\text{Fever = No} \mid \text{Flu, COVID}) = P(\text{Flu} \mid \text{No}) \cd
 
 $$= \frac{1}{3} \times \frac{1}{3} \times \frac{3}{10} = \frac{3}{90} = 0.033$$
 
-So here probability of person having fever is more than not having fever when having covid and flu so it's classified as fever.
+So here the probability of the person having a fever is higher than not having one when they have COVID and Flu, so it gets classified as fever.
 
 ## Backpropagation (1986)
 
@@ -738,7 +738,7 @@ He argues that JEPA-style architectures are suited for physical intelligence and
 #### V-JEPA and VLM
 
 Both aim to understand images and video. CLIP from OpenAI is an example of a VLM. In V-JEPA, the network does not learn language, only visual representations.
-JEPA/VL-JEPA research has demonstrated strong parameter/data efficiency in specific controlled benchmarks, while V-JEPA itself is primarily a visual representation/world-modeling approach rather than a direct VLM competitor.
+In controlled benchmarks, JEPA and VL-JEPA have shown strong parameter and data efficiency, though V-JEPA is really a visual representation and world-modeling approach rather than a direct VLM competitor.
 
 #### Problems with VLA
 

@@ -21,13 +21,13 @@ tags:
 
 ## History
 
-Let's start from history and look at how programming worked back then. I am not speaking from personal experience, of course. I am referencing the book [*Programming from the Ground Up*](https://download-mirror.savannah.gnu.org/releases/pgubook/ProgrammingGroundUp-1-0-booksize.pdf). Computers only understand zeros and ones, so programming was a lot of work compared to today's era of natural language.
+I was not around for the early days of computing, so I am drawing on the book [*Programming from the Ground Up*](https://download-mirror.savannah.gnu.org/releases/pgubook/ProgrammingGroundUp-1-0-booksize.pdf). Computers only understand zeros and ones, which made early programming tedious compared to writing code with natural language today.
 
-To see how far abstraction has come, let's trace one simple task across four eras: **adding two numbers (2 + 3)**.
+To see how abstraction evolved, look at one simple task across four eras: **adding 2 + 3**.
 
 ### Era of Machine Code
 
-Early computers were programmed using raw binary instructions that controlled the hardware directly. Programs were sequences of 0s and 1s, which made them slow to write and very error-prone.
+Early computers ran on raw binary instructions that controlled the hardware directly. Programs were long sequences of 0s and 1s, slow to write and easy to get wrong.
 
 ```text
 10111000 00000010 00000000 00000000 00000000   ; load 2 into EAX
@@ -38,7 +38,7 @@ Early computers were programmed using raw binary instructions that controlled th
 
 ### Era of Assembly Language
 
-Assembly language gave programmers symbolic names (mnemonics) for machine instructions, such as `MOV` and `ADD`. It was much easier to read than binary, while still mapping almost one-to-one to CPU instructions.
+Assembly gave programmers readable names (mnemonics) for machine instructions, like `MOV` and `ADD`. It was easier to read than binary while still mapping almost one-to-one to CPU instructions.
 
 ```asm
 movl $2, %eax    # load 2 into register %eax
@@ -49,7 +49,7 @@ addl $3, %eax    # add 3 to %eax
 
 ### Era of High-Level Languages
 
-High-level languages hid the hardware details behind compilers and interpreters. Developers could focus on logic and problem-solving instead of tracking registers and memory addresses.
+High-level languages hid the hardware behind compilers and interpreters. Developers could focus on logic and problem-solving without tracking registers and memory addresses by hand.
 
 ```c
 int sum = 2 + 3;
@@ -57,7 +57,7 @@ int sum = 2 + 3;
 
 ### Era of Coding Assistants
 
-Today, many developers rely on LLMs like GPT and Claude to write code. You describe the intent in plain English, and the assistant generates the implementation.
+Today, many developers use LLMs like GPT and Claude to write code. You describe what you want in plain English, and the assistant generates it.
 
 ```text
 "Write a function that adds two integers and returns the result."
@@ -65,18 +65,18 @@ Today, many developers rely on LLMs like GPT and Claude to write code. You descr
 
 ## My Take: First Principles Still Matter
 
-It is mind-blowing how much we have progressed. Today, a programmer does not need to know anything about hardware to ship software. Still, if we want to build the next great compiler or optimize systems at scale, we cannot treat the computer as a black box. We have to think from first principles: transistors switching on and off, logic gates, flip-flops, registers, memory, and the CPU.
+We have come a long way. You can ship software today without knowing anything about hardware. Still, if you want to build a better compiler or squeeze performance out of a system, you cannot treat the computer as a black box. You have to understand the basics underneath: transistors switching on and off, logic gates, flip-flops, registers, memory, and the CPU.
 
-Reading *Programming from the Ground Up* made this real for me. Most modern computers follow the Von Neumann architecture, which splits the machine into two main parts: the CPU (Central Processing Unit) and memory. The CPU only does exactly what it is told. Learning how registers work, how data is fetched from memory, and how a simple function call pushes arguments onto the stack (`%esp` and `%ebp`) changed how I see high-level code. Every abstraction we use today still compiles down to those basic steps.
+Reading *Programming from the Ground Up* made that concrete for me. Most modern computers follow the Von Neumann architecture, splitting the machine into a CPU (Central Processing Unit) and memory. The CPU only does what it is told. Seeing how registers work, how data moves from memory, and how a function call pushes arguments onto the stack (`%esp` and `%ebp`) changed how I look at high-level code.
 
 ![machinecode](/images/thevonneuman.png)
 
 ## What I Think the Future Looks Like
 
-People are relying more on AI to write code and prose alike. Right now, most AI coding tools generate high-level languages like Python, Go, or TypeScript. I sometimes wonder: what if a compiler became smart enough to translate natural language directly into machine code?
+People are relying more on AI to write both code and prose. Right now, most AI coding tools output high-level languages like Python, Go, or TypeScript. I sometimes wonder what happens if a compiler gets smart enough to translate natural language straight into machine code.
 
-That jump would be huge, though it comes with a hard problem. Machine code must be completely deterministic, while natural language is full of ambiguity. Without a readable high-level language in between, how do you verify or debug what the CPU is actually going to run? Solving that trust and verification gap is where the real challenge lies.
+That would be a huge jump, with one hard catch: machine code has to be completely deterministic, while natural language is ambiguous. Without readable source code in the middle, verifying and debugging what the CPU actually runs becomes much harder.
 
 ## Conclusion
 
-The whole history of programming moves in one direction: bringing instructions closer to how humans think and speak. Whether through better compilers or smarter AI assistants, the goal stays the same: less friction, more clarity, and better tools, backed by a solid grasp of how the machine works underneath.
+Programming has steadily moved closer to how humans think and speak. Better compilers and AI assistants both push in that same direction, though knowing how the machine works underneath is still what lets you fix things when the abstraction leaks.
