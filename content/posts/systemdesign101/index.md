@@ -271,15 +271,54 @@ Here is how much memory a Bloom filter needs at a 1% false-positive rate:
 
 Tracking the current state directly in a database gets messy as systems grow, which is where event sourcing comes in.
 
+Let's take an example of video being uploaded on youtube. When a content createor uploads a video it has different states like : uploaded,processed and successed or failed.
+![eventsourcing](/imgs/eventsourcing.png)
+
+So we keep a event log to know how a current state happened and may be replay or time travel according to need.
+
 ### Event Log (Append-Only Log)
+
+Eg.
+
+```json
+0:{event:"video upload",data:"path",timestamp}
+1:{event:"processing",data:"path",timestamp}
+
+```
+
+#### Hydration
+
+Using events to reconstruct the state.
+
+#### Replay
+
+Audit trail and time machine
 
 ## CQRS (Command Query Responsibility Segregation) Pattern
 
+In really really complex system database becomes bottleneck so CRUD operation is simply organized to Command (Create,Update,Delete) and Query(Read)
+
+CQRS pattern typically results in eventual consistency.
+![cqrs](/imgs/cqrs.png)
+
 ## Message Queues
 
-### Sync / Async Queues
+A message queue is a buffer that sits between services and holds messages until a consumer is ready to process them.
+
+In a synchronous architecture, the caller sends a request and waits for the entire process to complete before it can move on. That takes time and does not scale: if a task is slow (like processing a video upload or sending emails) or traffic spikes, requests pile up and block the system.
+![syncarch](/imgs/syncarc.png)
+With a message queue, the producer drops a job into the queue and responds right away, while consumers pull and process jobs in the background at their own pace.
+![asyncarch](/imgs/asyncarc.png)
 
 ### Queue Architecture
+
+#### Push Based Mechanism
+
+In push based mechanism queue send message to consumer function.
+
+#### Pull Based Mechanism
+
+In pull based mechanism consumer pulls the message from queue.
 
 ### Queues in Distributed Systems
 
@@ -310,3 +349,7 @@ Tracking the current state directly in a database gets messy as systems grow, wh
 ### Payments System (System Design)
 
 ### Multi-Conference Video Calls (System Design)
+
+```
+
+```
