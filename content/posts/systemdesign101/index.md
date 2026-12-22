@@ -315,16 +315,35 @@ With a message queue, the producer drops a job into the queue and responds right
 #### Push Based Mechanism
 
 In push based mechanism queue send message to consumer function.
+![pushmech](/imgs/pushmech.png)
 
 #### Pull Based Mechanism
 
 In pull based mechanism consumer pulls the message from queue.
+![pullmech](/imgs/pullmech.png)
 
 ### Queues in Distributed Systems
 
+Is Queue FIFO?
+In distributed system due to multiple consumer message may not get processed sequentially so not always FIFO
+![distqueue](/imgs/distqueue.png)
+
+To solve this kafka comes to rescue.
+
+How??
+Partitision Key ----> Single user message goes to single consumer function.
+
 ## Pub/Sub System
 
+In a standard message queue, each message is processed by a single consumer. In a **Publish/Subscribe (Pub/Sub)** system, a publisher sends a message to a **topic** without knowing who is listening, and every **subscriber** listening to that topic receives a copy.
+
+For example, when a user places an order, the Order Service publishes an `order_created` event. The Email Service, Inventory Service, and Analytics Service can all subscribe to that topic and react independently.
+
 ## Fan-Out Architecture
+
+**Fan-out** is a pattern where a single incoming event or message is duplicated and sent to multiple destinations or queues in parallel. It is commonly built on top of Pub/Sub.
+
+A classic example is social media feeds: when someone posts a tweet, a fan-out service pushes that post to the home timelines of all their followers at once (or handles high-follower accounts separately on read).
 
 ## Rate Limiting
 
