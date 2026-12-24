@@ -1,5 +1,5 @@
 baseURL = 'https://blog.aashish9.com.np/'
-languageCode = 'en'
+locale = 'en'
 title = 'Blogs'
 theme = "blowfish"
 enableRobotsTXT = true
