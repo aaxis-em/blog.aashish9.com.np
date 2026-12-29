@@ -1,0 +1,142 @@
+{{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
+{{- $author := .Site.Params.Author -}}
+{{- with .Params.authors -}}
+  {{- with index hugo.Data.authors (index . 0 | lower) -}}
+    {{- $author = . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $authorURL := $author.url | default site.Home.Permalink -}}
+{{- $personID := printf "%s#person" $authorURL -}}
+{{- $websiteID := printf "%s#website" site.Home.Permalink -}}
+{{- $personRef := dict "@id" $personID -}}
+{{- $websiteRef := dict "@id" $websiteID -}}
+
+{{- $sameAs := slice -}}
+{{- range (or $author.social $author.links) -}}
+  {{- range $platform, $url := . -}}
+    {{- if and (not (strings.HasPrefix $url "mailto:")) (ne $url $authorURL) -}}
+      {{- $sameAs = $sameAs | append $url -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $authorImageURL := "" -}}
+{{- with $author.image -}}
+  {{- if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") -}}
+    {{- $authorImageURL = . -}}
+  {{- else -}}
+    {{- with resources.Get . -}}
+      {{- $authorImageURL = .Permalink -}}
+    {{- else -}}
+      {{- $authorImageURL = . | absURL -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $person := dict
+  "@type" "Person"
+  "@id" $personID
+  "name" $author.name
+  "url" $authorURL
+-}}
+{{- with $authorImageURL -}}
+  {{- $person = merge $person (dict "image" .) -}}
+{{- end -}}
+{{- with $sameAs -}}
+  {{- $person = merge $person (dict "sameAs" .) -}}
+{{- end -}}
+
+{{- $graph := slice $person -}}
+
+{{ if .IsHome -}}
+  {{- $website := dict
+    "@type" "WebSite"
+    "@id" $websiteID
+    "url" site.Home.Permalink
+    "name" .Site.Title
+    "publisher" $personRef
+    "author" $personRef
+  -}}
+  {{- with .Site.Params.description -}}
+    {{- $website = merge $website (dict "description" .) -}}
+  {{- end -}}
+  {{- with .Site.Language.Locale -}}
+    {{- $website = merge $website (dict "inLanguage" .) -}}
+  {{- end -}}
+  {{- with .Site.Params.keywords -}}
+    {{- $website = merge $website (dict "keywords" .) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $website -}}
+{{ else if .IsPage -}}
+  {{- $article := dict
+    "@type" "Article"
+    "name" .Title
+    "headline" .Title
+    "url" .Permalink
+    "mainEntityOfPage" .Permalink
+    "isPartOf" $websiteRef
+    "author" $personRef
+    "publisher" $personRef
+    "wordCount" (.WordCount | int)
+  -}}
+  {{- with (site.GetPage .Section) -}}
+    {{- with .Title -}}
+      {{- $article = merge $article (dict "articleSection" .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with .Description -}}
+    {{- $article = merge $article (dict "description" .) -}}
+  {{- end -}}
+  {{- with .Site.Language.Locale -}}
+    {{- $article = merge $article (dict "inLanguage" .) -}}
+  {{- end -}}
+  {{- with .PublishDate -}}
+    {{- $article = merge $article (dict "copyrightYear" (.Format "2006") "datePublished" (.Format $iso8601)) -}}
+  {{- end -}}
+  {{- with .Date -}}
+    {{- $article = merge $article (dict "dateCreated" (.Format $iso8601)) -}}
+  {{- end -}}
+  {{- with .ExpiryDate -}}
+    {{- $article = merge $article (dict "expires" (.Format $iso8601)) -}}
+  {{- end -}}
+  {{- with .Lastmod -}}
+    {{- $article = merge $article (dict "dateModified" (.Format $iso8601)) -}}
+  {{- end -}}
+  {{- if .Keywords -}}
+    {{- $article = merge $article (dict "keywords" .Keywords) -}}
+  {{- else -}}
+    {{- with .Params.tags -}}
+      {{- $article = merge $article (dict "keywords" .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $graph = $graph | append $article -}}
+  {{- if site.Params.enableStructuredBreadcrumbs | default false -}}
+    {{- $items := slice -}}
+    {{- $position := 0 -}}
+    {{- range .Ancestors -}}
+      {{- if not .IsHome -}}
+        {{- $position = add $position 1 -}}
+        {{- $items = $items | append (dict "@type" "ListItem" "position" $position "name" .Title "item" .Permalink) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $position = add $position 1 -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" $position "name" .Title "item" .Permalink) -}}
+    {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+  {{- end -}}
+{{ else -}}
+  {{- $collection := dict
+    "@type" "CollectionPage"
+    "url" .Permalink
+    "name" .Title
+    "isPartOf" $websiteRef
+    "author" $personRef
+  -}}
+  {{- with .Site.Language.Locale -}}
+    {{- $collection = merge $collection (dict "inLanguage" .) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $collection -}}
+{{ end -}}
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify (dict "indent" "  ") | safeJS }}
+</script>

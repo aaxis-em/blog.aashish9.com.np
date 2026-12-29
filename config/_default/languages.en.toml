@@ -4,10 +4,14 @@ title = "Blogs"
 description = "Aashish Adhikari's personal blog covering software engineering, Go, C++, distributed systems, artificial intelligence, machine learning, computer science, and experimental projects."
 
 [params.author]
-name = "🌀 Aashish Thoughts"
+name = "Aashish Adhikari"
+url = "https://aashish9.com.np/"
 image = "img/pfp.gif"
 headline = "I write once in a blue moon"
 bio = "Fragments of thinking, experiments, and ideas that refused to stay in my head."
 links = [
-  { twitter = "https://twitter.com/Aaxis_em" }
+  { globe = "https://aashish9.com.np/" },
+  { github = "https://github.com/aaxis-em" },
+  { linkedin = "https://www.linkedin.com/in/aashishadh" },
+  { x-twitter = "https://x.com/Aaxis_em" }
 ]
