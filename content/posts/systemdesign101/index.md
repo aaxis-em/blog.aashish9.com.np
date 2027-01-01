@@ -392,7 +392,73 @@ This mixes the previous two methods. If a request arrives x% of the way into the
 
 ### Video Streaming (System Design)
 
+#### Progressive Download
+
+Traditionally, video was served via progressive download.
+
+![progressivedown](/imgs/progressivedown.png)
+
+Problems with this approach:
+
+- Buffering delays before playback starts (or stalls on slow connections)
+- Bandwidth waste when users stop watching before the full video finishes downloading
+
+#### Streaming
+
+Then came streaming, using protocols like RTMP (Real-Time Messaging Protocol) and RTSP (Real-Time Streaming Protocol).
+
+Properties:
+
+- Low latency
+- Live streaming supported
+- Efficient use of bandwidth
+
+Problems:
+
+- Different end devices require different video formats and codecs
+- Modern 4K video chunks are huge, which strains slower connections
+
+#### Adaptive Bitrate Streaming
+
+Adaptive Bitrate Streaming (ABR) solves this by encoding the video into multiple resolutions and bitrates, then serving a manifest (such as MPEG-DASH) so each player can request the quality that fits its current bandwidth.
+
+![creatoradaptive.png](/imgs/creatoradaptive.png)
+
+![useradaptive.png](/imgs/useradaptive.png)
+
 ### Payments System (System Design)
+
+A payment system is a complex combination of protocols, banks, wallets, and users.
+
+Digital wallets rely on a settlement bank to communicate with the Real-Time Gross Settlement (RTGS) system, since non-bank parties cannot interact with that protocol directly (for example, eSewa settling through Nabil Bank).
+
+![paymentssystem](/imgs/paymentssystem.png)
 
 ### Multi-Conference Video Calls (System Design)
 
+#### When Only 2 Peers
+
+With two peers, they can connect directly over WebRTC (UDP).
+
+![twopeers](/imgs/twopeers.png)
+
+#### With Multiple Peers
+
+In a mesh P2P setup, every peer sends its stream to every other peer, which does not scale well.
+
+![multipeers](/imgs/multipeers.png)
+
+#### Multipoint Control Unit (MCU)
+
+![forwardingunit](/imgs/forwardingunit.png)
+
+Cons of an MCU:
+
+- Consumes a lot of CPU (decoding, combining, and re-encoding every stream)
+- Adds latency (lag)
+
+#### Selective Forwarding Unit (SFU)
+
+Each peer sends its stream to the SFU, which forwards the other peers' streams directly without re-encoding them.
+
+![selectiveforunit](/imgs/selectiveforunit.png)
